@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SOFTWARE PRODUCTS</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      background: #121212;
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    #code-rain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #000;
+    }
+
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      background: linear-gradient(135deg, #007acc, #00c6ff);
+      padding: 2rem 3rem;
+      text-align: center;
+      border-radius: 1rem 1rem 0 0;
+      box-shadow: 0 8px 20px rgba(0, 198, 255, 0.5);
+    }
+
+    header h1 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 3rem;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-weight: 500;
+      font-size: 1.25rem;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1rem 4rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, auto);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #1f1f1f;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 198, 255, 0.3);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 198, 255, 0.6);
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+      border-bottom: 2px solid #00c6ff;
+    }
+
+    .card-content {
+      padding: 1rem 1.5rem 2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-content h3 {
+      margin: 0 0 0.8rem 0;
+      font-size: 1.5rem;
+      color: #00c6ff;
+    }
+
+    .card-content p.description {
+      font-size: 1rem;
+      opacity: 0.75;
+      margin-bottom: 1rem;
+    }
+
+    .features {
+      margin: 0 0 1rem 0;
+      padding-left: 20px;
+      color: #a0eaff;
+      list-style-type: disc;
+    }
+
+    .platforms {
+      margin-top: auto;
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: #00c6ff;
+    }
+
+    .platforms span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .platforms svg {
+      height: 18px;
+      width: 18px;
+      fill: #00c6ff;
+    }
+
+    .tech {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: #88d4ff;
+    }
+
+    .cta-section {
+      text-align: center;
+      padding: 4rem 1rem;
+      background: linear-gradient(135deg, #00c6ff, #007acc);
+      border-radius: 12px;
+      margin-top: 4rem;
+    }
+
+    .cta-section h2 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    .cta-section p {
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .cta-button {
+      background: #121212;
+      color: #00c6ff;
+      border: 2px solid #00c6ff;
+      padding: 0.75rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta-button:hover {
+      background: #00c6ff;
+      color: #121212;
+      border-color: #121212;
+    }
+
+    footer {
+      margin: 3rem 0 1rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    /* About Me Section */
+    #about-me {
+      margin: 5rem 0 2rem;
+      text-align: center;
+      color: #00c6ff;
+      position: relative;
+    }
+
+    #about-me h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    #about-me p {
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      font-size: 1.1rem;
+      opacity: 0.85;
+    }
+
+    #profile-container {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 3rem;
+    }
+
+    #profile-container img {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 4px solid #00c6ff;
+      object-fit: cover;
+      box-shadow: 0 0 15px #00c6ffaa;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Social icons arranged in a circle */
+    #social-icons {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 320px;
+      height: 320px;
+      margin-left: -160px;
+      margin-top: -160px;
+      pointer-events: none;
+    }
+
+    #social-icons a {
+      position: absolute;
+      width: 45px;
+      height: 45px;
+      background: #00c6ff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #121212;
+      text-decoration: none;
+      box-shadow: 0 0 10px #00c6ff88;
+      pointer-events: auto;
+      transition: background-color 0.3s ease;
+    }
+
+    #social-icons a:hover {
+      background: #007acc;
+      color: white;
+    }
+
+    #social-icons a svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* Positions for 6 social icons in a circle */
+    #social-icons a:nth-child(1) {
+      top: 50%;
+      left: 100%;
+      transform: translate(-50%, -50%);
+    }
+
+    #social-icons a:nth-child(2) {
+      top: 15%;
+      left: 85%;
+      transform: translate(-50%, -50%);
+    }
+
+    #social-icons a:nth-child(3) {
+      top: 10%;
+      left: 40%;
+      transform: translate(-50%, -50%);
+    }
+
+    #social-icons a:nth-child(4) {
+      top: 50%;
+      left: 0%;
+      transform: translate(-50%, -50%);
+    }
+
+    #social-icons a:nth-child(5) {
+      top: 85%;
+      left: 15%;
+      transform: translate(-50%, -50%);
+    }
+
+    #social-icons a:nth-child(6) {
+      top: 85%;
+      left: 60%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Scrolling disclaimer */
+    #disclaimer {
+      margin-top: 3rem;
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid #00c6ff;
+      padding-top: 1rem;
+      color: #00c6ff;
+      font-size: 1rem;
+    }
+
+    #disclaimer div {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 20s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% {
+        transform: translateX(0%);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      #social-icons {
+        width: 250px;
+        height: 250px;
+        margin-left: -125px;
+        margin-top: -125px;
+      }
+
+      #profile-container {
+        width: 180px;
+        height: 180px;
+      }
+
+      #profile-container img {
+        width: 180px;
+        height: 180px;
+      }
+
+      #social-icons a {
+        width: 38px;
+        height: 38px;
+      }
+
+      #social-icons a svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="code-rain"></canvas>
+
+  <header>
+    <h1>Our Sofwtare Products</h1>
+    <p>Crafting high-quality applications that solve real-world problems and accelerate your business growth.</p>
+  </header>
+
+  <main>
+    <section class="grid" aria-label="Software Products">
+
+      <!-- Card 1 -->
+      <article class="card" tabindex="0">
+        <img src="manager.jpg" alt="Screenshot of TaskMaster Pro" />
+        <div class="card-content">
+          <h3>Virtual Manager</h3>
+          <p class="description">A software user to manage your staffs as like a manager do in a company.</p>
+          <ul class="features">
+            <li>Cheack in / Out for staffs</li>
+            <li>Track attendence / apply for leave</li>
+            <li>Salary Reports</li>
+            <li>Admin staffs chats </li>
+          </ul>
+          <div class="platforms" aria-label="Available on platforms">
+            <span title="Available on iOS" aria-label="iOS">
+              <svg viewBox="0 0 512 512" width="18" height="18" fill="#00c6ff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M349.54 115.37a83.16 83.16 0 01-33.51 69.59c-21.3 15.46-50.91 19.14-80.17 18.57-10.61-.23-21.3-2.69-31.44-6.38-3.91-1.61-7.86-3.52-11.74-5.23a153.65 153.65 0 01-20.1-13.21c-4.55-3.73-10.34-8.68-15.32-13.23-3.37-3.14-6.43-6.54-9.2-10a77.72 77.72 0 01-6.06-11.31 81.68 81.68 0 01-4.3-16c-.23-3.91-.23-7.86 0-11.77a62.94 62.94 0 013.66-18.74c3-8.57 7.5-17.4 13.86-23.5a37.09 37.09 0 0127.87-9.19 35.23 35.23 0 0113.81 5.77c3.05 2.14 6.15 4.67 9.28 7.11a106.88 106.88 0 0114.32 13.38 92.41 92.41 0 0116.11 33.36c.3 1.49.66 3 .82 4.54a13.1 13.1 0 0012.6 11.75 11.44 11.44 0 0012.47-11.5 27.75 27.75 0 00-.16-3.49 142.9 142.9 0 00-14.29-52.15 49.62 49.62 0 00-7.61-12.14c-11.12-14-29.88-20.79-48.42-18.31-7.12 1.19-14.07 4.15-20.14 8.66-3.89 3-7.2 6.92-9.79 11.27-5.65 9.88-13.13 20.26-12.46 32.69s.73 22.86 3.24 33.62c.38 1.7.93 3.36 1.39 5s.77 3.38 1.22 5c3 12.95 10.76 24.84 20.7 33.41 11.37 9.55 26.16 14.31 41.08 13.52 32.46-1.66 57.24-34 57.24-71.28 0-.46-.24-.86-.3-1.29z" />
+              </svg>iOS
+            </span>
+            <span title="Available on Windows" aria-label="Windows">
+              <svg viewBox="0 0 48 48" width="18" height="18" fill="#00c6ff"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M45 7.5v16.02H24v-19.9l21-2.12v6zM21 6.88v19.92H3v-15.4l18-4.52zM3 40.5v-14.5H21v16l-18-1.5zM24 43.5v-14.5h21v19.12l-21-4.62z" />
+              </svg>Windows
+            </span>
+            <span title="Available on Android" aria-label="Android">
+              <svg viewBox="0 0 512 512" width="18" height="18" fill="#00c6ff"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M376.29 224.13l-13.02-44.2 40.69-24.03 5.7 9.57 24.87-14.88-5.7-9.56 34.01-19.06-12.53-42.59-34.12 19.13-3.3-5.66a21.49 21.49 0 00-24.92-10.27l-24.64 7.58-3.38-12.56-28 7.92 8.21 30.45-48.3-16.57-16.3 4.59-48.43-16.6-8.21-30.46-28 7.92 3.43 12.74-24.74-7.61a21.47 21.47 0 00-24.87 10.28l-3.32 5.68-34.17-19.15-12.53 42.59 34.16 19.16-5.7 9.56 24.85 14.88 5.71-9.57 40.75 24.1-13.02 44.28-40.85 23.99-5.71-9.56-24.87 14.88 5.7 9.56-34.01 19.06 12.53 42.59 34.05-19.1 3.34 5.73a21.47 21.47 0 0024.94 10.3l24.63-7.58 3.4 12.63 28-7.92-8.22-30.45 48.3 16.57 16.3-4.59 48.43 16.6 8.22 30.46 28-7.92-3.44-12.74 24.74 7.62a21.44 21.44 0 0024.87-10.3l3.33-5.67 34.19 19.15 12.53-42.59-34.14-19.16 5.69-9.56-24.84-14.87-5.71 9.57-40.72-24.09z" />
+              </svg>Android
+            </span>
+          </div>
+          <!-- <div class="tech">Built with: TypeScript, Node.js, Angular</div> -->
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card" tabindex="0">
+        <img src="crm.png" alt="Screenshot of ClientConnect CRM" />
+        <div class="card-content">
+          <h3>ClientConnect CRM</h3>
+          <p class="description">Intuitive CRM software to manage your customer relationships efficiently and grow your sales pipeline effortlessly.</p>
+          <ul class="features">
+            <li>360° customer view dashboard</li>
+            <li>Automated follow-up reminders</li>
+            <li>Sales funnel analytics</li>
+            <li>Multi-channel communication</li>
+          </ul>
+          <div class="platforms" aria-label="Available on platforms">
+            <span title="Available on Web" aria-label="Web">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#00c6ff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2a10 10 0 102.28 19.58l.04.01-4.84-8.36h-3v-3h3l4.52-8.24A9.94 9.94 0 0012 2z" />
+              </svg>Web
+            </span>
+            <span title="Available on Windows" aria-label="Windows">
+              <svg viewBox="0 0 48 48" width="18" height="18" fill="#00c6ff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M45 7.5v16.02H24v-19.9l21-2.12v6zM21 6.88v19.92H3v-15.4l18-4.52zM3 40.5v-14.5H21v16l-18-1.5zM24 43.5v-14.5h21v19.12l-21-4.62z" />
+              </svg>Windows
+            </span>
+            <span title="Available on Android" aria-label="Android">
+              <svg viewBox="0 0 512 512" width="18" height="18" fill="#00c6ff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M376.29 224.13l-13.02-44.2 40.69-24.03 5.7 9.57 24.87-14.88-5.7-9.56 34.01-19.06-12.53-42.59-34.12 19.13-3.3-5.66a21.49 21.49 0 00-24.92-10.27l-24.64 7.58-3.38-12.56-28 7.92 8.21 30.45-48.3-16.57-16.3 4.59-48.43-16.6-8.21-30.46-28 7.92 3.43 12.74-24.74-7.61a21.47 21.47 0 00-24.87 10.28l-3.32 5.68-34.17-19.15-12.53 42.59 34.16 19.16-5.7 9.56 24.85 14.88 5.71-9.57 40.75 24.1-13.02 44.28-40.85 23.99-5.71-9.56-24.87 14.88 5.7 9.56-34.01 19.06 12.53 42.59 34.05-19.1 3.34 5.73a21.47 21.47 0 0024.94 10.3l24.63-7.58 3.4 12.63 28-7.92-8.22-30.45 48.3 16.57 16.3-4.59 48.43 16.6 8.22 30.46 28-7.92-3.44-12.74 24.74 7.62a21.44 21.44 0 0024.87-10.3l3.33-5.67 34.19 19.15 12.53-42.59-34.14-19.16 5.69-9.56-24.84-14.87-5.71 9.57-40.72-24.09z" />
+              </svg>Android
+            </span>
+          </div>
+          <div class="tech">Built with: PHP, Laravel, Vue.js</div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card" tabindex="0">
+        <img src="expense.jpg" alt="Screenshot of PaySecure" />
+        <div class="card-content">
+          <h3>Expense Tracker</h3>
+          <p class="description">A secure software to track your daiky income and expenses.</p>
+          <ul class="features">
+            <li>End-to-end encryption</li>
+            <li>Generate Reports</li>
+            <li>Real time reminders</li>
+            <li>Generate Bills</li>
+          </ul>
+          <div class="platforms" aria-label="Available on platforms">
+            <span title="Available on iOS" aria-label="iOS">
+              <svg viewBox="0 0 512 512" width="18" height="18" fill="#00c6ff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M349.54 115.37a83.16 83.16 0 01-33.51 69.59c-21.3 15.46-50.91 19.14-80.17 18.57-10.61-.23-21.3-2.69-31.44-6.38-3.91-1.61-7.86-3.52-11.74-5.23a153.65 153.65 0 01-20.1-13.21c-4.55-3.73-10.34-8.68-15.32-13.23-3.37-3.14-6.43-6.54-9.2-10a77.72 77.72 0 01-6.06-11.31 81.68 81.68 0 01-4.3-16c-.23-3.91-.23-7.86 0-11.77a62.94 62.94 0 013.66-18.74c3-8.57 7.5-17.4 13.86-23.5a37.09 37.09 0 0127.87-9.19 35.23 35.23 0 0113.81 5.77c3.05 2.14 6.15 4.67 9.28 7.11a106.88 106.88 0 0114.32 13.38 92.41 92.41 0 0116.11 33.36c.3 1.49.66 3 .82 4.54a13.1 13.1 0 0012.6 11.75 11.44 11.44 0 0012.47-11.5 27.75 27.75 0 00-.16-3.49 142.9 142.9 0 00-14.29-52.15 49.62 49.62 0 00-7.61-12.14c-11.12-14-29.88-20.79-48.42-18.31-7.12 1.19-14.07 4.15-20.14 8.66-3.89 3-7.2 6.92-9.79 11.27-5.65 9.88-13.13 20.26-12.46 32.69s.73 22.86 3.24 33.62c.38 1.7.93 3.36 1.39 5s.77 3.38 1.22 5c3 12.95 10.76 24.84 20.7 33.41 11.37 9.55 26.16 14.31 41.08 13.52 32.46-1.66 57.24-34 57.24-71.28 0-.46-.24-.86-.3-1.29z" />
+              </svg>iOS
+            </span>
+            <span title="Available on Web" aria-label="Web">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#00c6ff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2a10 10 0 102.28 19.58l.04.01-4.84-8.36h-3v-3h3l4.52-8.24A9.94 9.94 0 0012 2z" />
+              </svg>Web
+            </span>
+          </div>
+          <div class="tech">Built with: Java, Spring Boot, React</div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card" tabindex="0">
+        <img src="bill-generator.png" alt="Screenshot of Data Analyzer" />
+        <div class="card-content">
+          <h3>Small Bill / Invoive Generator</h3>
+          <p class="description">This is a sofwtare to generate bills on your company.</p>
+          <ul class="features">
+            <li>Save customer details </li>
+            <li>sends bills to customers via whatsapp / email</li>
+            <li>Generate Reprts</li>
+            <li>Fully Customizable</li>
+          </ul>
+          <div class="platforms" aria-label="Available on platforms">
+            <span title="Available on Web" aria-label="Web">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#00c6ff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2a10 10 0 102.28 19.58l.04.01-4.84-8.36h-3v-3h3l4.52-8.24A9.94 9.94 0 0012 2z" />
+              </svg>Web
+            </span>
+            <span title="Available on Windows" aria-label="Windows">
+              <svg viewBox="0 0 48 48" width="18" height="18" fill="#00c6ff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M45 7.5v16.02H24v-19.9l21-2.12v6zM21 6.88v19.92H3v-15.4l18-4.52zM3 40.5v-14.5H21v16l-18-1.5zM24 43.5v-14.5h21v19.12l-21-4.62z" />
+              </svg>Windows
+            </span>
+          </div>
+          <div class="tech">Built with: Python, Django, React</div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="card" tabindex="0">
+        <img src="vote.jpg" alt="Screenshot of App Builder" />
+        <div class="card-content">
+          <h3>E voting softwares</h3>
+          <p class="description">With this app you can conduct an online way of election</p>
+          <ul class="features">
+            <li>Add voters list </li>
+            <li>Voters list verfication</li>
+            <li>Conduct election</li>
+            <li>Publish election Result fast</li>
+          </ul>
+          <div class="platforms" aria-label="Available on platforms">
+            <span title="Available on Web" aria-label="Web">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#00c6ff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2a10 10 0 102.28 19.58l.04.01-4.84-8.36h-3v-3h3l4.52-8.24A9.94 9.94 0 0012 2z" />
+              </svg>Web
+            </span>
+            <span title="Available on Android" aria-label="Android">
+              <svg viewBox="0 0 512 512" width="18" height="18" fill="#00c6ff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M376.29 224.13l-13.02-44.2 40.69-24.03 5.7 9.57 24.87-14.88-5.7-9.56 34.01-19.06-12.53-42.59-34.12 19.13-3.3-5.66a21.49 21.49 0 00-24.92-10.27l-24.64 7.58-3.38-12.56-28 7.92 8.21 30.45-48.3-16.57-16.3 4.59-48.43-16.6-8.21-30.46-28 7.92 3.43 12.74-24.74-7.61a21.47 21.47 0 00-24.87 10.28l-3.32 5.68-34.17-19.15-12.53 42.59 34.16 19.16-5.7 9.56 24.85 14.88 5.71-9.57 40.75 24.1-13.02 44.28-40.85 23.99-5.71-9.56-24.87 14.88 5.7 9.56-34.01 19.06 12.53 42.59 34.05-19.1 3.34 5.73a21.47 21.47 0 0024.94 10.3l24.63-7.58 3.4 12.63 28-7.92-8.22-30.45 48.3 16.57 16.3-4.59 48.43 16.6 8.22 30.46 28-7.92-3.44-12.74 24.74 7.62a21.44 21.44 0 0024.87-10.3l3.33-5.67 34.19 19.15 12.53-42.59-34.14-19.16 5.69-9.56-24.84-14.87-5.71 9.57-40.72-24.09z" />
+              </svg>Android
+            </span>
+          </div>
+          <div class="tech">Built with: React, Node.js</div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="card" tabindex="0">
+        <img src="homestay.jpeg" alt="Screenshot of Analytics Pro" />
+        <div class="card-content">
+          <h3>Home stay Management </h3>
+          <p class="description">This is a dedicated software to manage home stay / PG .</p>
+          <ul class="features">
+            <li>Can create and onboard guest</li>
+            <li>Track daily expense and generate reports</li>
+            <li>Dedicated food menu management</li>
+            <li>Collect fees and chat with guests</li>
+          </ul>
+          <div class="platforms" aria-label="Available on platforms">
+            <span title="Available on Web" aria-label="Web">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#00c6ff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2a10 10 0 102.28 19.58l.04.01-4.84-8.36h-3v-3h3l4.52-8.24A9.94 9.94 0 0012 2z" />
+              </svg>Web
+            </span>
+            <span title="Available on Windows" aria-label="Windows">
+              <svg viewBox="0 0 48 48" width="18" height="18" fill="#00c6ff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M45 7.5v16.02H24v-19.9l21-2.12v6zM21 6.88v19.92H3v-15.4l18-4.52zM3 40.5v-14.5H21v16l-18-1.5zM24 43.5v-14.5h21v19.12l-21-4.62z" />
+              </svg>Windows
+            </span>
+          </div>
+          <div class="tech">Built with: Python, Django</div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about-me" aria-label="About Me">
+      <h2>About Me</h2>
+      <p>Hello! I'm a passionate software developer focused on creating effective, user-friendly software solutions that help businesses succeed. I enjoy building full-stack applications and constantly learning new technologies.</p>
+      <div id="profile-container">
+        <img src="user.jpg" alt="Your Profile Picture" />
+        <div id="social-icons" aria-label="Social Media Links">
+          <a href="https://linkedin.com/in/thomaskuttya" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 0h-14a5 5 0 00-5 5v14a5 5 0 005 5h14a5 5 0 005-5v-14a5 5 0 00-5-5zm-11.4 20.4h-2.6v-9h2.6zm-1.3-10.3a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm12.4 10.3h-2.6v-4.7c0-1.1 0-2.5-1.5-2.5s-1.7 1.1-1.7 2.5v4.7h-2.6v-9h2.5v1.3h.1a2.7 2.7 0 012.5-1.3c2.6 0 3.1 1.7 3.1 3.8z" fill="currentColor" />
+            </svg>
+          </a>
+          <a href="https://facebook.com/yourprofile" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.7 0h-21.4a1.3 1.3 0 00-1.3 1.3v21.4a1.3 1.3 0 001.3 1.3h11.5v-9.3h-3.2v-3.6h3.2v-2.7c0-3.2 2-5 4.9-5 1.4 0 2.9.2 2.9.2v3.3h-1.7c-1.7 0-2.2 1-2.2 2v2.2h3.7l-.6 3.6h-3.1v9.3h6a1.3 1.3 0 001.3-1.3v-21.4a1.3 1.3 0 00-1.3-1.3z" fill="currentColor" />
+            </svg>
+          </a>
+          <a href="https://instagram.com/yourprofile" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm10 2c1.654 0 3 1.346 3 3v10c0 1.654-1.346 3-3 3H7c-1.654 0-3-1.346-3-3V7c0-1.654 1.346-3 3-3h10zm-5 3a4 4 0 100 8 4 4 0 000-8zm0 2a2 2 0 110 4 2 2 0 010-4zm5-2a1 1 0 100 2 1 1 0 000-2z" fill="currentColor" />
+            </svg>
+          </a>
+          <a href="https://wa.me/918921086961" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.52 3.48A11.67 11.67 0 0012 0C5.37 0 .04 5.37.04 12.005a11.77 11.77 0 001.246 5.237L0 24l6.944-1.266a11.688 11.688 0 005.057 1.234c6.63 0 12.034-5.364 12.034-12.02 0-3.213-1.254-6.238-3.516-8.48zm-8.464 17.58a9.43 9.43 0 01-5.057-1.452l-.376-.229-4.125.755.875-4.046-.244-.417a9.406 9.406 0 012.396-11.444 9.28 9.28 0 0110.534-.88 9.401 9.401 0 015.003 8.165c0 5.214-4.23 9.442-9.44 9.442zm5.3-6.807c-.289-.144-1.7-.84-1.963-.937-.26-.099-.451-.144-.64.145s-.734.937-.9 1.13-.332.21-.62.07a8.12 8.12 0 01-2.388-1.478 9.02 9.02 0 01-1.677-2.078c-.176-.3 0-.46.13-.604.134-.134.297-.35.446-.524.153-.178.2-.297.298-.495.099-.198.05-.371-.024-.515-.073-.144-.64-1.54-.876-2.112s-.464-.515-.64-.515-.373-.013-.57-.013a1.009 1.009 0 00-.741.334 3.118 3.118 0 00-1.1 2.61c0 1.2.756 2.357.861 2.52.099.164 1.487 2.268 3.6 3.178a12.566 12.566 0 001.633.658c.684.28 1.3.24 1.79.146.546-.11 1.7-.693 1.94-1.36.237-.666.237-1.238.166-1.36-.07-.116-.26-.178-.55-.322z" fill="currentColor" />
+            </svg>
+          </a>
+          <a href="mailto:thomaskuttya55@gmail.com" target="_blank" rel="noopener" title="Email" aria-label="Email">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 2v.01L12 12 4 6.01V6h16z" fill="currentColor" />
+            </svg>
+          </a>
+          <!-- <a href="https://yourwebsite.com" target="_blank" rel="noopener" title="Website" aria-label="Website">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0C5.372 0 .04 5.372.04 12c0 6.628 5.372 12 11.96 12.034A11.93 11.93 0 0024 12c0-6.628-5.372-12-12-12zm0 1.96c4.942 0 8.946 3.714 9.634 8.57a10.425 10.425 0 00-3.097-.497A10.6 10.6 0 007.624 16a10.41 10.41 0 00-.574-4.088 9.945 9.945 0 014.95-9.692A10.057 10.057 0 0112 1.96z" fill="currentColor" />
+            </svg>
+          </a> -->
+        </div>
+      </div>
+    </section>
+
+    <section id="disclaimer" aria-label="Disclaimer">
+      <div>
+        All the softwares are customizable according to your need — We can make any of your ideas into digital reality!
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Interested in learning more?</h2>
+      <p>Contact me today to discuss your project requirements or request a personalized demo.</p>
+      <a href="mailto:thomaskuttya55@gmail.com.com" class="cta-button" aria-label="Contact via email">Get in Touch</a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Thomaskutty A. All rights reserved.
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('code-rain');
+    const ctx = canvas.getContext('2d');
+
+    let width, height;
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()*&^%'.split('');
+    const fontSize = 14;
+    const columns = Math.floor(width / fontSize);
+    const drops = new Array(columns).fill(0);
+
+    function draw() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = '#00c6ff';
+      ctx.font = fontSize + 'px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 40);
+  </script>
+
+  <style>
+    #disclaimer {
+      margin-top: 3rem;
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid #00c6ff;
+      padding-top: 1rem;
+      color: #00c6ff;
+      font-size: 1rem;
+    }
+
+    #disclaimer div {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 20s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% {
+        transform: translateX(0%);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+  </style>
+
+</body>
+
+</html>
